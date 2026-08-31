@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout — SOLEHUB</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ============ HEADER / NAVIGATION ============ -->
+  <header class="site-header">
+    <nav class="navbar">
+      <a href="index.html" class="logo">SOLE<span>HUB</span><small>Est. sneakers</small></a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="cart.html" class="cart-link">Cart <span class="cart-count" id="cartCount">0</span></a></li>
+        <li><a href="payment.html" class="active">Payment</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="section" style="padding-bottom:0;">
+    <div class="container">
+      <p class="eyebrow">Step 3 of 3</p>
+      <h2 style="font-family:var(--font-display); font-size:clamp(2.2rem,5vw,3.4rem); margin-bottom:30px;">
+        Checkout
+      </h2>
+    </div>
+  </section>
+
+  <section class="container section" style="padding-top:0;">
+
+    <!-- ============ FORM + MINI SUMMARY ============ -->
+    <div class="checkout-layout" id="checkoutLayout">
+
+      <div class="form-panel" id="formPanel">
+        <form id="checkoutForm" novalidate>
+
+          <h3 class="form-section-title">Contact &amp; Delivery</h3>
+          <div class="form-grid">
+            <div class="field full">
+              <label for="fullName">Full Name</label>
+              <input type="text" id="fullName" name="fullName" placeholder="Aarav Sharma" />
+              <span class="field-error" id="fullNameError"></span>
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" />
+              <span class="field-error" id="emailError"></span>
+            </div>
+            <div class="field">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" name="phone" placeholder="9876543210" maxlength="10" />
+              <span class="field-error" id="phoneError"></span>
+            </div>
+            <div class="field full">
+              <label for="address">Delivery Address</label>
+              <input type="text" id="address" name="address" placeholder="House no., street, area" />
+              <span class="field-error" id="addressError"></span>
+            </div>
+            <div class="field">
+              <label for="city">City</label>
+              <input type="text" id="city" name="city" placeholder="Hyderabad" />
+              <span class="field-error" id="cityError"></span>
+            </div>
+            <div class="field">
+              <label for="state">State</label>
+              <input type="text" id="state" name="state" placeholder="Telangana" />
+              <span class="field-error" id="stateError"></span>
+            </div>
+            <div class="field">
+              <label for="pincode">PIN Code</label>
+              <input type="text" id="pincode" name="pincode" placeholder="500001" maxlength="6" />
+              <span class="field-error" id="pincodeError"></span>
+            </div>
+          </div>
+
+          <h3 class="form-section-title">Card Details</h3>
+          <div class="form-grid">
+            <div class="field full">
+              <label for="cardNumber">Card Number</label>
+              <input type="text" id="cardNumber" name="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" />
+              <span class="field-error" id="cardNumberError"></span>
+            </div>
+            <div class="field full">
+              <label for="cardHolder">Card Holder Name</label>
+              <input type="text" id="cardHolder" name="cardHolder" placeholder="Name as printed on card" />
+              <span class="field-error" id="cardHolderError"></span>
+            </div>
+            <div class="field">
+              <label for="expiry">Expiry Date</label>
+              <input type="text" id="expiry" name="expiry" placeholder="MM/YY" maxlength="5" />
+              <span class="field-error" id="expiryError"></span>
+            </div>
+            <div class="field">
+              <label for="cvv">CVV</label>
+              <input type="password" id="cvv" name="cvv" placeholder="123" maxlength="4" />
+              <span class="field-error" id="cvvError"></span>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block" style="margin-top:10px;">Place Order</button>
+        </form>
+      </div>
+
+      <aside class="order-summary-mini">
+        <h3>Order Summary</h3>
+        <div id="miniSummaryList">
+          <!-- JS injects cart line items here -->
+        </div>
+        <div class="summary-row total">
+          <span>Total</span>
+          <span id="miniSummaryTotal">&#8377;0</span>
+        </div>
+      </aside>
+    </div>
+
+    <!-- ============ SUCCESS PANEL (hidden until order placed) ============ -->
+    <div class="success-panel hidden" id="successPanel">
+      <div class="success-badge">&#10003;</div>
+      <h2>Order Placed Successfully</h2>
+      <p>Thanks for shopping with SOLEHUB. A confirmation has been sent to your email.</p>
+      <div class="order-id" id="orderId">SH00000000</div>
+      <div style="margin-top:30px;">
+        <a href="products.html" class="btn btn-outline">Continue Shopping</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>&copy; 2026 SOLEHUB. Built for a Full Stack Web Development AAT-1 project.</span>
+        <span>HTML &middot; CSS &middot; Vanilla JS</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

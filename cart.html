@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Cart — SOLEHUB</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ============ HEADER / NAVIGATION ============ -->
+  <header class="site-header">
+    <nav class="navbar">
+      <a href="index.html" class="logo">SOLE<span>HUB</span><small>Est. sneakers</small></a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="cart.html" class="cart-link active">Cart <span class="cart-count" id="cartCount">0</span></a></li>
+        <li><a href="payment.html">Payment</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="section" style="padding-bottom:0;">
+    <div class="container">
+      <p class="eyebrow">Step 2 of 3</p>
+      <h2 style="font-family:var(--font-display); font-size:clamp(2.2rem,5vw,3.4rem); margin-bottom:30px;">
+        Your Cart
+      </h2>
+    </div>
+  </section>
+
+  <!-- ============ CART CONTENTS ============ -->
+  <section class="container section" style="padding-top:0;">
+
+    <!-- Empty state -->
+    <div class="empty-state hidden" id="cartEmpty">
+      <h3>Your cart is empty</h3>
+      <p>Looks like you haven't tagged any sneakers yet.</p>
+      <a href="products.html" class="btn btn-primary" style="margin-top:20px;">Browse Sneakers</a>
+    </div>
+
+    <!-- Cart + summary -->
+    <div class="cart-layout hidden" id="cartLayout">
+      <div class="cart-list" id="cartList">
+        <!-- JS injects cart rows here -->
+      </div>
+
+      <aside class="summary-panel">
+        <h3>Order Summary</h3>
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span id="cartSubtotal">&#8377;0</span>
+        </div>
+        <div class="summary-row discount">
+          <span>Discount</span>
+          <span id="cartDiscount">&#8377;0</span>
+        </div>
+        <div class="summary-row">
+          <span>Delivery</span>
+          <span id="cartDelivery">Free</span>
+        </div>
+        <div class="summary-row total">
+          <span>Grand Total</span>
+          <span id="cartTotal">&#8377;0</span>
+        </div>
+        <p class="summary-note">10% off orders over &#8377;15,000. Free delivery over &#8377;10,000, otherwise &#8377;199.</p>
+        <button class="btn btn-primary btn-block" id="proceedBtn" style="margin-top:18px;">Proceed to Payment</button>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>&copy; 2026 SOLEHUB. Built for a Full Stack Web Development AAT-1 project.</span>
+        <span>HTML &middot; CSS &middot; Vanilla JS</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

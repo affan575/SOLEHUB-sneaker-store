@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Products — SOLEHUB</title>
+  <meta name="description" content="Browse all 20 sneakers at SOLEHUB. Search and filter by brand." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ============ HEADER / NAVIGATION ============ -->
+  <header class="site-header">
+    <nav class="navbar">
+      <a href="index.html" class="logo">SOLE<span>HUB</span><small>Est. sneakers</small></a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html" class="active">Products</a></li>
+        <li><a href="cart.html" class="cart-link">Cart <span class="cart-count" id="cartCount">0</span></a></li>
+        <li><a href="payment.html">Payment</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ============ PAGE HEADER ============ -->
+  <section class="section" style="padding-bottom:0;">
+    <div class="container">
+      <p class="eyebrow">Full catalogue</p>
+      <h2 style="font-family:var(--font-display); font-size:clamp(2.2rem,5vw,3.4rem); margin-bottom:10px;">
+        20 Pairs. Every Box Tagged.
+      </h2>
+      <p style="color:var(--ink-soft); max-width:520px; margin-bottom:30px;">
+        Search by name or brand, or filter by label below. Sizes shown are what's currently in stock for that pair.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ TOOLBAR: SEARCH + FILTERS ============ -->
+  <section class="container">
+    <div class="toolbar">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search by sneaker name or brand..." aria-label="Search sneakers" />
+      </div>
+      <div class="filter-chips" id="filterChips">
+        <button class="active" data-category="All">All</button>
+        <button data-category="Nike">Nike</button>
+        <button data-category="Adidas">Adidas</button>
+        <button data-category="Puma">Puma</button>
+        <button data-category="New Balance">New Balance</button>
+        <button data-category="Converse">Converse</button>
+        <button data-category="Reebok">Reebok</button>
+        <button data-category="Vans">Vans</button>
+      </div>
+    </div>
+
+    <p class="results-meta" id="resultsMeta">Showing 20 of 20 pairs</p>
+  </section>
+
+  <!-- ============ PRODUCT GRID ============ -->
+  <section class="container section" style="padding-top:0;">
+    <div class="product-grid" id="productGrid">
+      <!-- JS injects all 20 product cards here -->
+    </div>
+    <div class="empty-state hidden" id="emptyState">
+      <h3>No sneakers match that search</h3>
+      <p>Try a different name, brand, or clear the filter.</p>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="logo" style="margin-bottom:10px;">SOLE<span>HUB</span></a>
+          <p>Premium sneakers for people who read the tongue tag before the price tag.</p>
+          <div class="social-icons">
+            <a href="#" aria-label="Facebook">F</a>
+            <a href="#" aria-label="Instagram">I</a>
+            <a href="#" aria-label="Twitter">T</a>
+          </div>
+        </div>
+        <div>
+          <h4>Shop</h4>
+          <a href="products.html">All Sneakers</a>
+          <a href="cart.html">My Cart</a>
+        </div>
+        <div>
+          <h4>Support</h4>
+          <a href="#">Shipping Info</a>
+          <a href="#">Returns</a>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <p>hello@solehub.example</p>
+          <p>Hyderabad, Telangana, IN</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 SOLEHUB. Built for a Full Stack Web Development AAT-1 project.</span>
+        <span>HTML &middot; CSS &middot; Vanilla JS</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
